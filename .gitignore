@@ -1,0 +1,22 @@
+# Keep this documentation repository free of local data and secrets.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.ssh/
+.gnupg/
+.obsidian/
+*.log
+*.bak
+*.swp
+*.sqlite*
+*.db
+.DS_Store
+__pycache__/
+.cache/
+# Raw screenshots are excluded pending individual privacy review.
+screenshots/

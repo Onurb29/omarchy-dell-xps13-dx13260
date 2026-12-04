@@ -1,0 +1,6 @@
+# Merge with existing ~/.ssh/config; do not overwrite unrelated hosts.
+# Ensure the selected native user agent is running and your key is loaded.
+Host github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519
+    IdentityAgent ${XDG_RUNTIME_DIR}/ssh-agent.socket

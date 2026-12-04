@@ -1,0 +1,15 @@
+# Append to the user-owned interactive section of ~/.bashrc,
+# AFTER Omarchy's own Bash initialization. Do not replace the file wholesale.
+# Example environment and aliases; validate with bash -n before sourcing.
+if [ -z "$SSH_CONNECTION" ] && [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi
+alias bash-config='code ~/.bashrc'
+alias ssh-config='code ~/.ssh/config'
+alias git-config='code ~/.gitconfig'
+alias hypr-config='code ~/.config/hypr/'
+alias github-test='ssh -T git@github.com'
+alias ssh-keys='SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket" ssh-add -l'
+alias ssh-unlock='SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket" ssh-add -t 8h ~/.ssh/id_ed25519'
+alias gaze-check='gaze-omarchy doctor'
+alias bash-reload='source ~/.bashrc'
