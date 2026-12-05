@@ -1,4 +1,6 @@
-# Selected settings observed on Gaze 0.6.0; NOT a complete replacement config.
+# Historical Gaze 0.6.0 reference with one recommended, untested change.
+# NOT a complete replacement config or validated security profile.
+# Review recovery prerequisites in docs/facial-recognition.md first.
 # Select physical RGB/IR sources in gaze config on your own machine.
 # IR emitter and IR-specific liveness were not qualified in this report.
 [inference]
@@ -14,7 +16,8 @@ parallel_capture = "never"
 [auth]
 abort_if_ssh = true
 abort_if_lid_closed = true
-require_confirmation_lock_screen = false
+# Historical setting: false. Recommended conservative example: true (not tested).
+require_confirmation_lock_screen = true
 require_confirmation_elevation = true
 start_delay_ms = 0
 [liveness]

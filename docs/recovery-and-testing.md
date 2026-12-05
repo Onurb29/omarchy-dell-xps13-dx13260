@@ -17,8 +17,9 @@ Before changing boot, authentication or driver settings, establish a recovery pa
 
 - [ ] Repeated suspend/resume and timed battery discharge under a documented workload.
 - [ ] Explicit playback and microphone tests.
-- [ ] IR fallback in darkness, emitter behavior, password fallback and spoof rejection.
-- [ ] Gaze and privileged PAM state after package updates and reboot.
+- [ ] Qualify exact-version screen-only Gaze installation with known-good local recovery, baseline stock-locker password fallback, sudo and Polkit password prompts; recheck all paths after integration, including plugin password fallback with face recognition unavailable.
+- [ ] IR fallback in darkness, emitter behavior and spoof rejection.
+- [ ] Gaze, stock-locker recovery and privileged PAM state after package updates and reboot.
 - [ ] Confirm final touchpad settings and clean compositor configuration diagnostics.
 - [ ] External mouse/trackpad, USB tethering and external display compatibility.
 - [ ] SSH agent behavior after a fresh login and reboot.

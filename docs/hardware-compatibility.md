@@ -8,6 +8,7 @@ Baseline recorded December 1, 2026, on one Dell XPS 13 DX13260. Omarchy 4.5.0-3;
 cat /sys/class/dmi/id/product_name
 omarchy-version
 uname -r
+hyprctl version
 hyprctl devices
 wpctl status
 lsblk -o NAME,FSTYPE,TYPE,MOUNTPOINTS

@@ -38,13 +38,14 @@ For direct `ssh-add` in interactive Bash, use the optional environment block in 
 bash -n ~/.bashrc && source ~/.bashrc
 ```
 
-For ordinary source repositories, a deliberate safe default is:
+For an ordinary source repository, inspect its previous local setting and then opt in to fast-forward-only pulls if appropriate:
 
 ```bash
-git config --global pull.ff only
+git config --local --get pull.ff
+git config --local pull.ff only
 ```
 
-It refuses automatic integration when histories diverge. This is not a backup or a policy for a separately synchronized note vault. Use `git config --global --unset pull.ff` to remove the setting if there is no prior value to restore.
+This refuses a non-fast-forward pull. Run these commands in the intended repository, not a synchronized note vault. Record and restore any previous local value on rollback; if it was absent, use `git config --local --unset pull.ff`. A global fast-forward-only setting was reported in the original session; the local approach limits scope and was not independently exercised.
 
 Other useful built-in tools include Zoxide (adaptive directory navigation) and the Omarchy LazyVim environment. Start by learning their default commands before adding custom plugins. A portable terminal workflow can complement VS Code without requiring its replacement.
 

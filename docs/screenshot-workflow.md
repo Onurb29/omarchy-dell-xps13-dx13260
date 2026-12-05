@@ -2,28 +2,22 @@
 
 The missing feature was a visual library for browsing existing captures, rather than another capture utility. Omarchy's screenshot tools were paired with [Omaroll](https://github.com/btsouth/omaroll), a Qt-based media viewer.
 
-## Installation path used on December 1, 2026
+## Preferred installation path
 
-`pacman -Ss omaroll` initially returned no package. The upstream signed repository was added instead of switching distribution channels. Check normal repository availability first on newer versions; adding a third-party repository expands the software trust boundary.
-
-The historical commands were:
+Use the normal Omarchy package repositories if the package is available in your configured channel. The [package maintainer](https://github.com/btsouth/pkgs) documents that availability depends on the channel. Check after a normal Omarchy system update; inspect the selected repository and version before installation. Do not switch channels or add third-party repositories merely to follow this report.
 
 ```bash
-curl -fsSL https://pkgs.btso.dev/install.sh -o /tmp/btsouth-install.sh
-less /tmp/btsouth-install.sh
-curl -fsSL https://pkgs.btso.dev/btsouth.gpg -o /tmp/btsouth.gpg
-gpg --show-keys --fingerprint /tmp/btsouth.gpg
+pacman -Ss omaroll
+pacman -Si omaroll
 ```
 
-Compare the fingerprint against a trusted independent upstream source before trusting it. The observed public fingerprint was `AA37 8A65 1D65 9C56 BE5D B17B 2F78 D0FE 524B B309`; it matched the installer's pin at the time, not a guarantee of current validity. Do not bypass signature verification. Review the current script before executing it, and proceed only if comfortable granting its repository system-level package trust.
+If the expected official package is available, use the normal package installation process. This preferred route was not tested in the original session.
 
-```bash
-bash /tmp/btsouth-install.sh omaroll
-pacman -Qi omaroll
-omaroll
-```
+## Historical installation path (December 1, 2026)
 
-The installer added a signed repository with `SigLevel = Required` and an Omarchy persistence hook. These mechanisms were reported installed; update persistence is not yet tested. Normal system updates are preferred over a partial Arch upgrade.
+The package was not found in the configured repositories at the time. The operator inspected an upstream installer and its public key, then added the maintainer's signed btsouth package repository. The installer enabled persistent system-level package trust and an Omarchy refresh hook. Signature validation passed; persistence after updates was not tested.
+
+This is historical evidence, not an installation recipe. The installer and repository can change. Matching a fingerprint from an installer to a key from the same source does not independently establish trust. If you deliberately choose the optional third-party route, consult current upstream instructions, pin the reviewed source revision, independently verify the signing key and review the package/repository trust and rollback plan before making changes. Do not run an unreviewed remote script or bypass signature checks.
 
 ## Evidence
 

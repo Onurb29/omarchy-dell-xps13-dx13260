@@ -2,7 +2,9 @@
 
 The device appeared in `hyprctl devices` as `gxtp7863:00-27c6:0d4c-touchpad`. The discussed Dell Synaptics haptics helper was not installed; Goodix compatibility was not established. No driver or firmware changes were needed for the improvement described here.
 
-## Reproduce
+## Proposed tuning example
+
+The exact Hyprland version was not captured in the original session. Record `hyprctl version` and confirm the installed configuration syntax before applying changes. This is a proposed example linked to a subjective improvement, not a confirmed final runtime configuration.
 
 Back up your current personal input file without overwriting an earlier baseline:
 
@@ -38,4 +40,4 @@ Check pointer accuracy, scrolling, clicks, drag behavior, typing and workspace g
 
 The operator reported noticeably improved usability, but the physical feel still compared poorly with a premium glass trackpad. The exact post-change file and effective runtime configuration were not recaptured, so the example is the recommended baseline rather than an independently verified final snapshot. Reboot persistence and quantitative accuracy remain untested.
 
-Reference: [Hyprland input variables](https://wiki.hypr.land/Configuring/Basics/Variables/#input).
+Reference: [Hyprland input variables](https://wiki.hypr.land/configuring/core/config-options/#touchpad).
